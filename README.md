@@ -69,6 +69,22 @@ profiles: `FOUNDRY_PROFILE=lite forge test`, `FOUNDRY_PROFILE=ci forge test`.
 | `assets/03-invariant-fail-call-override.gif` | `FOUNDRY_INVARIANT_CALL_OVERRIDE=true forge test --match-path test/Vault.invariant.t.sol` |
 | `assets/04-mutation-score.gif` | `forge test --match-path test/Vault.invariant.t.sol --mutate src/Registry.sol` (results block) |
 
+**1. Default invariant campaign — passes**
+
+![Default invariant campaign passing](assets/01-invariant-pass.gif)
+
+**2. Fuzz test finds the overflow**
+
+![Fuzz counterexample](assets/02-fuzz-counterexample.gif)
+
+**3. Same campaign with reentrant calls injected — ghost ledger fails**
+
+![Invariant failure with call_override](assets/03-invariant-fail-call-override.gif)
+
+**4. Mutation testing: 21 mutants, 0 killed**
+
+![Mutation testing results](assets/04-mutation-score.gif)
+
 `tools/termgif.py` executes the command in a pseudo-terminal, parses the colours it emits, and draws the frames
 with Pillow; the text in each GIF is the command's stdout. Long failure traces are truncated with an explicit
 "… N lines omitted …" row. Re-run `make gifs` after changing code and the images change with it.
