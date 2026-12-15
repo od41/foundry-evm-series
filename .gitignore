@@ -16,3 +16,8 @@ state.json
 .vscode/
 .idea/
 .DS_Store
+0*-outline.md
+
+# Python
+__pycache__/
+*.pyc
