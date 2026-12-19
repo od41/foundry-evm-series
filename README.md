@@ -70,6 +70,7 @@ profiles: `FOUNDRY_PROFILE=lite forge test`, `FOUNDRY_PROFILE=ci forge test`.
 | `assets/04-mutation-score.gif` | `forge test --match-path test/Vault.invariant.t.sol --mutate src/Registry.sol` (results block) |
 | `assets/05-profile-default-pass.gif` | `FOUNDRY_NO_MATCH_PATH= forge test --match-test testFuzz_tieredFeeAddsUp` (256 runs, misses bug) |
 | `assets/06-profile-ci-fail.gif` | `FOUNDRY_PROFILE=ci FOUNDRY_NO_MATCH_PATH= forge test --match-test testFuzz_tieredFeeAddsUp` (10,000 runs, catches bug at run 2,302) |
+| `assets/07-mutation-killed.gif` | `forge test --match-path test/Registry.t.sol --mutate src/Registry.sol` (21/21 mutants killed) |
 
 **0a. Default profile (256 runs) — misses the narrow bucket bug**
 

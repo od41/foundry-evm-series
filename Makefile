@@ -1,6 +1,6 @@
 SHELL := /bin/bash
 
-.PHONY: test test-lite demo-profile-default demo-profile-ci demo-fuzz demo-reentrancy mutate gifs clean
+.PHONY: test test-lite demo-profile-default demo-profile-ci demo-fuzz demo-reentrancy mutate mutate-killed gifs clean
 
 ## Fast local suite. test/demo/* is excluded in foundry.toml so this stays green.
 test:
@@ -28,9 +28,13 @@ demo-fuzz:
 demo-reentrancy:
 	FOUNDRY_INVARIANT_CALL_OVERRIDE=true forge test --match-path test/Vault.invariant.t.sol
 
-## Mutation testing of Registry against the Vault invariant suite (21 mutants, 0 killed).
+## Before: Mutation testing of Registry against the Vault invariant suite (21 mutants, 0 killed).
 mutate:
 	forge test --match-path test/Vault.invariant.t.sol --mutate src/Registry.sol
+
+## After: Mutation testing of Registry against RegistryTest (21 mutants, 21 killed).
+mutate-killed:
+	forge test --match-path test/Registry.t.sol --mutate src/Registry.sol
 
 ## Re-record every GIF in assets/ from real runs.
 gifs:
@@ -48,6 +52,8 @@ gifs:
 	rm -rf cache/fuzz
 	python3 tools/termgif.py assets/06-profile-ci-fail.gif -- \
 		env FOUNDRY_PROFILE=ci FOUNDRY_NO_MATCH_PATH= forge test --match-test testFuzz_tieredFeeAddsUp
+	python3 tools/termgif.py --cols 92 --head 32 --tail 10 assets/07-mutation-killed.gif -- \
+		bash tools/mutation-killed.sh
 
 clean:
 	rm -rf out cache broadcast
