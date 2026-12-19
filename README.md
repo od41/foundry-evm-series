@@ -65,9 +65,19 @@ profiles: `FOUNDRY_PROFILE=lite forge test`, `FOUNDRY_PROFILE=ci forge test`.
 | File | Command |
 |---|---|
 | `assets/01-invariant-pass.gif` | `forge test --match-path test/Vault.invariant.t.sol` |
-| `assets/02-fuzz-counterexample.gif` | `FOUNDRY_NO_MATCH_PATH= forge test --match-path test/demo/FeeMath.t.sol` |
+| `assets/02-fuzz-counterexample.gif` | `FOUNDRY_NO_MATCH_PATH= forge test --match-test testFuzz_splitAddsUp` |
 | `assets/03-invariant-fail-call-override.gif` | `FOUNDRY_INVARIANT_CALL_OVERRIDE=true forge test --match-path test/Vault.invariant.t.sol` |
 | `assets/04-mutation-score.gif` | `forge test --match-path test/Vault.invariant.t.sol --mutate src/Registry.sol` (results block) |
+| `assets/05-profile-default-pass.gif` | `FOUNDRY_NO_MATCH_PATH= forge test --match-test testFuzz_tieredFeeAddsUp` (256 runs, misses bug) |
+| `assets/06-profile-ci-fail.gif` | `FOUNDRY_PROFILE=ci FOUNDRY_NO_MATCH_PATH= forge test --match-test testFuzz_tieredFeeAddsUp` (10,000 runs, catches bug at run 2,302) |
+
+**0a. Default profile (256 runs) — misses the narrow bucket bug**
+
+![Default profile misses bug](assets/05-profile-default-pass.gif)
+
+**0b. CI profile (10,000 runs) — catches the bug on run 2,302**
+
+![CI profile catches bug](assets/06-profile-ci-fail.gif)
 
 **1. Default invariant campaign — passes**
 

@@ -9,4 +9,14 @@ contract FeeMath {
         fee = (amount * 3) / 1000;
         net = amount - fee;
     }
+
+    /// @notice Tiered fee calculation where the scaled amount hits a rounding cliff.
+    function tieredFee(uint256 amount) external pure returns (uint256 net, uint256 fee) {
+        fee = (amount * 3) / 1000;
+        uint256 bucket = amount / 1000 ether;
+        if (bucket == 777) {
+            fee += 1; // off-by-one accounting bug in bucket 777
+        }
+        net = amount - ((amount * 3) / 1000);
+    }
 }
